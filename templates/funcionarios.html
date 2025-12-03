@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Funcionários</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+   
+
+</head>
+<body>
+    <div class="container">
+
+      
+        <header class="header">
+            <span class="icon"> 
+                <img src=" {{ url_for('static', filename='img/farmer.png') }}" width="50" height="50">
+            </span>
+            <div>
+                <h1>Gerenciamento de Funcionários</h1>
+                
+            </div>
+        </header>
+
+        <section class="form-section">
+            <h2>Adicionar Novo Funcionário</h2>
+
+            <form id="cadastro-funcionario" method="POST" action="/funcionarios">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="cargo">Cargo:</label>
+                <input type="text" id="cargo" name="cargo" required>
+
+                <label for="cultura">Cultura que atua:</label>
+                <select id="cultura" name="cultura" required>
+                    <option value="">Selecione</option>
+                    <option value="Soja">Soja</option>
+                    <option value="Milho">Milho</option>
+                    <option value="Café">Café</option>
+                </select>
+
+                <label for="salario">Salário (R$):</label>
+                <input type="number" id="salario" name="salario" required>
+
+                <label for="atribuicoes">Atribuições:</label>
+                <textarea id="atribuicoes" name="atribuicoes" rows="3" required></textarea>
+
+                <input type="submit" value="Adicionar Funcionário" class="submit-btn">
+            </form>
+        </section>
+
+        <main class="main-content">
+            <div class="search-bar">
+                <input type="text" id="busca" placeholder="Buscar por nome, cargo ou cultura...">
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Cargo</th>
+                            <th>Cultura</th>
+                            <th>Carga Horária</th>
+                            <th>Salário</th>
+                            <th>Atribuições</th>
+                            <th>Data Cadastro</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-funcionarios">
+                        {% for f in funcionarios %}
+                        <tr>
+                            <td>{{ f.nome }}</td>
+                            <td>{{ f.cargo }}</td>
+                            <td>{{ f.cultura }}</td>
+                            <td>44h</td>
+                            <td>R$ {{ f.salario }}</td>
+                            <td>{{ f.atribuicoes }}</td>
+                            <td>{{ f.data_cadastro.strftime('%d/%m/%Y') }}</td>
+                            <td>
+                                <button>Editar</button>
+                                <button>Excluir</button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+        <script src="{{ url_for('static', filename='JavaScript.js') }}"></script>
+
+</body>
+</html>
